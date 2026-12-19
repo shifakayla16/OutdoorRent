@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/riwayatRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/btnKembaliRiwayat"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_category"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="#245C36"
+            android:textSize="27sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Riwayat Penyewaan"
+            android:textColor="#202C24"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- FILTER STATUS -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="16dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- SEMUA -->
+            <TextView
+                android:id="@+id/filterRiwayatSemua"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_category"
+                android:backgroundTint="#245C36"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Semua"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+            <!-- MENUNGGU -->
+            <TextView
+                android:id="@+id/filterRiwayatMenunggu"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Menunggu"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+            <!-- DISETUJUI -->
+            <TextView
+                android:id="@+id/filterRiwayatDisetujui"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Disetujui"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+            <!-- DITOLAK -->
+            <TextView
+                android:id="@+id/filterRiwayatDitolak"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Ditolak"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+            <!-- SEDANG DISEWA -->
+            <TextView
+                android:id="@+id/filterRiwayatDisewa"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Sedang Disewa"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+            <!-- SELESAI -->
+            <TextView
+                android:id="@+id/filterRiwayatSelesai"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Selesai"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+            <!-- DIBATALKAN -->
+            <TextView
+                android:id="@+id/filterRiwayatDibatalkan"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_product"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Dibatalkan"
+                android:textColor="#69756D"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- KONTEN RIWAYAT -->
+    <ScrollView
+        android:id="@+id/scrollRiwayat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="20dp">
+
+            <!-- PESAN RIWAYAT KOSONG -->
+            <LinearLayout
+                android:id="@+id/layoutRiwayatKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="70dp"
+                android:paddingBottom="40dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/ic_sewa"
+                    app:tint="#A2B5A2"
+                    android:contentDescription="Riwayat kosong"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:text="Belum Ada Penyewaan"
+                    android:textColor="#245C36"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvPesanRiwayatKosong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="Riwayat penyewaan alat akan muncul di sini."
+                    android:textColor="#69756D"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/btnJelajahiRiwayat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/bg_category"
+                    android:backgroundTint="#245C36"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:gravity="center"
+                    android:text="Jelajahi Alat"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <!-- CONTAINER DATA RIWAYAT -->
+            <LinearLayout
+                android:id="@+id/containerRiwayat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- CONTOH RIWAYAT 1: MENUNGGU -->
+                <LinearLayout
+                    android:id="@+id/cardRiwayat1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_product"
+                    android:padding="13dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="25dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#FFF1D6"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:gravity="center"
+                        android:text="MENUNGGU"
+                        android:textColor="#94651B"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:background="@drawable/bg_category"
+                            android:src="@drawable/tenda_dome"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Foto tenda"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Tenda Dome 4 Orang"
+                                android:textColor="#202C24"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="2–4 Desember 2026"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Jumlah: 1 unit"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="13dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="#E1E6E1"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Rp90.000"
+                            android:textColor="#245C36"
+                            android:textSize="17sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/btnDetailRiwayat1"
+                            android:layout_width="112dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category"
+                            android:gravity="center"
+                            android:text="Lihat Detail  ›"
+                            android:textColor="#245C36"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CONTOH RIWAYAT 2: DISETUJUI -->
+                <LinearLayout
+                    android:id="@+id/cardRiwayat2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_product"
+                    android:padding="13dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="25dp"
+                        android:background="@drawable/bg_category"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:gravity="center"
+                        android:text="DISETUJUI"
+                        android:textColor="#245C36"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:background="@drawable/bg_category"
+                            android:src="@drawable/tenda_dome"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Foto tenda"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Tenda Dome 4 Orang"
+                                android:textColor="#202C24"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="5–9 Desember 2026"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Jumlah: 1 unit"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="13dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="#E1E6E1"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Rp180.000"
+                            android:textColor="#245C36"
+                            android:textSize="17sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/btnDetailRiwayat2"
+                            android:layout_width="112dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category"
+                            android:gravity="center"
+                            android:text="Lihat Detail  ›"
+                            android:textColor="#245C36"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CONTOH RIWAYAT 3: DITOLAK -->
+                <LinearLayout
+                    android:id="@+id/cardRiwayat3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_product"
+                    android:padding="13dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="25dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#FCE8E6"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:gravity="center"
+                        android:text="DITOLAK"
+                        android:textColor="#B5473E"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:background="@drawable/bg_category"
+                            android:src="@drawable/carrier_60l"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Foto carrier"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Carrier 60L"
+                                android:textColor="#202C24"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="10–11 Desember 2026"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Jumlah: 1 unit"
+                                android:textColor="#69756D"
+                                android:textSize="12sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="13dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="#E1E6E1"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Rp35.000"
+                            android:textColor="#245C36"
+                            android:textSize="17sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/btnDetailRiwayat3"
+                            android:layout_width="112dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category"
+                            android:gravity="center"
+                            android:text="Lihat Detail  ›"
+                            android:textColor="#245C36"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- GARIS PEMBATAS NAVIGASI -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1E6E1"/>
+
+    <!-- BOTTOM NAVIGATION -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:background="#FFFFFF">
+
+        <!-- BERANDA -->
+        <TextView
+            android:id="@+id/navBeranda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="#69756D"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Beranda"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+        <!-- KATALOG -->
+        <TextView
+            android:id="@+id/navKatalog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_katalog"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Katalog"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+        <!-- SEWA SAYA AKTIF -->
+        <LinearLayout
+            android:id="@+id/navSewa"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_category"
+                android:src="@drawable/ic_sewa"
+                app:tint="#245C36"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Sewa Saya"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Sewa Saya"
+                android:textColor="#245C36"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- PROFIL -->
+        <TextView
+            android:id="@+id/navProfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_profil"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Profil"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

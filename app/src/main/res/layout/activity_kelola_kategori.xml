@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kelolaKategoriRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:id="@+id/btnKembaliKelolaKategori"
+            android:layout_width="36dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="#203128"
+            android:textSize="26sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Kelola Kategori"
+            android:textColor="#203128"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnTambahKategoriHeader"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_category"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#245C36"
+            android:textSize="28sp" />
+
+    </LinearLayout>
+
+    <!-- KOLOM PENCARIAN -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:src="@drawable/ic_search"
+            android:contentDescription="Cari"
+            app:tint="#718077" />
+        <EditText
+            android:id="@+id/etSearchKelolaKategori"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:background="@android:color/transparent"
+            android:hint="Cari kategori..."
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="#203128"
+            android:textColorHint="#718077"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <!-- DAFTAR KATEGORI -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="20dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/containerKelolaKategori"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+            <!-- CARD TENDA -->
+            <LinearLayout
+                android:id="@+id/cardKategoriTenda"
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_product"
+                android:elevation="1dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_category"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_tenda"
+                    app:tint="#245C36"
+                    android:contentDescription="Tenda" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tenda"
+                        android:textColor="#203128"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Perlengkapan tempat berkemah."
+                        android:textColor="#718077"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnEditKategoriTenda"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_category"
+                    android:gravity="center"
+                    android:text="✎"
+                    android:textColor="#245C36"
+                    android:contentDescription="Edit kategori Tenda"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/btnHapusKategoriTenda"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="5dp"
+                    android:background="#FFF0F0"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#C43D3D"
+                    android:contentDescription="Hapus kategori Tenda"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
+
+            <!-- CARD CARRIER -->
+            <LinearLayout
+                android:id="@+id/cardKategoriCarrier"
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_product"
+                android:elevation="1dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_category"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_carrier"
+                    app:tint="#245C36"
+                    android:contentDescription="Carrier" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Carrier"
+                        android:textColor="#203128"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Tas untuk kegiatan pendakian."
+                        android:textColor="#718077"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnEditKategoriCarrier"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_category"
+                    android:gravity="center"
+                    android:text="✎"
+                    android:textColor="#245C36"
+                    android:contentDescription="Edit kategori Carrier"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/btnHapusKategoriCarrier"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="5dp"
+                    android:background="#FFF0F0"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#C43D3D"
+                    android:contentDescription="Hapus kategori Carrier"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
+
+            <!-- CARD SLEEPING BAG -->
+            <LinearLayout
+                android:id="@+id/cardKategoriSleeping"
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_product"
+                android:elevation="1dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_category"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_sleeping"
+                    app:tint="#245C36"
+                    android:contentDescription="Sleeping Bag" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Sleeping Bag"
+                        android:textColor="#203128"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Perlengkapan tidur outdoor."
+                        android:textColor="#718077"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnEditKategoriSleeping"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_category"
+                    android:gravity="center"
+                    android:text="✎"
+                    android:textColor="#245C36"
+                    android:contentDescription="Edit kategori Sleeping Bag"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/btnHapusKategoriSleeping"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="5dp"
+                    android:background="#FFF0F0"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#C43D3D"
+                    android:contentDescription="Hapus kategori Sleeping Bag"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
+
+            <!-- CARD LAINNYA -->
+            <LinearLayout
+                android:id="@+id/cardKategoriLainnya"
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_product"
+                android:elevation="1dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_category"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_lainnya"
+                    app:tint="#245C36"
+                    android:contentDescription="Lainnya" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Lainnya"
+                        android:textColor="#203128"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Perlengkapan outdoor lainnya."
+                        android:textColor="#718077"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnEditKategoriLainnya"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_category"
+                    android:gravity="center"
+                    android:text="✎"
+                    android:textColor="#245C36"
+                    android:contentDescription="Edit kategori Lainnya"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/btnHapusKategoriLainnya"
+                    android:layout_width="34dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="5dp"
+                    android:background="#FFF0F0"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#C43D3D"
+                    android:contentDescription="Hapus kategori Lainnya"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
+
+            <!-- PESAN DATA KOSONG -->
+            <TextView
+                android:id="@+id/tvKategoriKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="Belum ada kategori"
+                android:textColor="#718077"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- TOMBOL TAMBAH KATEGORI -->
+    <TextView
+        android:id="@+id/btnTambahKategori"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="22dp"
+        android:background="@drawable/bg_category"
+        android:backgroundTint="#245C36"
+        android:gravity="center"
+        android:text="+   TAMBAH KATEGORI"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- GARIS PEMBATAS -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E7E1" />
+
+    <!-- BOTTOM NAVIGATION ADMIN -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <!-- DASHBOARD -->
+        <LinearLayout
+            android:id="@+id/navAdminDashboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:gravity="center"
+                android:text="⊞"
+                android:textColor="#718077"
+                android:textSize="25sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Dashboard"
+                android:textColor="#718077"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <!-- KELOLA ALAT -->
+        <LinearLayout
+            android:id="@+id/navAdminAlat"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_category"
+                android:padding="5dp"
+                android:src="@drawable/ic_lainnya"
+                app:tint="#245C36"
+                android:contentDescription="Kelola Alat" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Kelola Alat"
+                android:textColor="#245C36"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- TRANSAKSI -->
+        <LinearLayout
+            android:id="@+id/navAdminTransaksi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_sewa"
+                app:tint="#718077"
+                android:contentDescription="Transaksi" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Transaksi"
+                android:textColor="#718077"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <!-- PROFIL -->
+        <LinearLayout
+            android:id="@+id/navAdminProfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_profil"
+                app:tint="#718077"
+                android:contentDescription="Profil" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Profil"
+                android:textColor="#718077"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

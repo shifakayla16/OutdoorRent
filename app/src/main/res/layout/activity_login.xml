@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- LOGO -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="135dp"
+        android:layout_height="110dp"
+        android:src="@drawable/logo_outdoorrent"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo OutdoorRent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="115dp"/>
+
+    <!-- JUDUL -->
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selamat Datang !"
+        android:textColor="#285E38"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"/>
+
+    <!-- SUBJUDUL -->
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Masuk Untuk Menyewa Alat Outdoor"
+        android:textColor="#69756D"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="5dp"/>
+
+    <!-- EMAIL -->
+    <EditText
+        android:id="@+id/etEmail"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Masukkan Email Anda"
+        android:inputType="textEmailAddress"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.86"
+        android:layout_marginTop="75dp"/>
+
+
+    <!-- PASSWORD -->
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Masukkan Kata Sandi"
+        android:inputType="textPassword"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="20dp"
+        android:paddingEnd="50dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        app:layout_constraintTop_toBottomOf="@id/etEmail"
+        app:layout_constraintStart_toStartOf="@id/etEmail"
+        app:layout_constraintEnd_toEndOf="@id/etEmail"
+        android:layout_marginTop="20dp"/>
+
+    <!-- IKON MATA -->
+    <TextView
+        android:id="@+id/btnTogglePassword"
+        android:layout_width="48dp"
+        android:layout_height="58dp"
+        android:text="◉"
+        android:textSize="22sp"
+        android:textColor="#69756D"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Tampilkan kata sandi"
+        app:layout_constraintTop_toTopOf="@id/etPassword"
+        app:layout_constraintEnd_toEndOf="@id/etPassword"/>
+
+
+    <!-- DAFTAR -->
+    <TextView
+        android:id="@+id/tvRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Belum Punya Akun ? DAFTAR"
+        android:textColor="#222222"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="55dp"/>
+
+    <!-- TOMBOL MASUK -->
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="MASUK"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#245C36"
+        app:layout_constraintBottom_toTopOf="@id/tvRegister"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.86"
+        android:layout_marginBottom="25dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

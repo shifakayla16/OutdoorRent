@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/katalogRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:focusableInTouchMode="true">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <ImageView
+            android:layout_width="75dp"
+            android:layout_height="75dp"
+            android:src="@drawable/logo_outdoorrent"
+            android:scaleType="fitCenter"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Katalog Alat"
+            android:textColor="#245C36"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- KONTEN KATALOG -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="20dp">
+
+            <!-- PENCARIAN -->
+            <EditText
+                android:id="@+id/etSearchKatalog"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_category"
+                android:backgroundTint="#F0F3EF"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="10dp"
+                android:hint="Cari alat outdoor..."
+                android:textColor="#222222"
+                android:textColorHint="#69756D"
+                android:textSize="14sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="text"
+                android:singleLine="true"/>
+
+            <!-- FILTER KATEGORI -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/filterSemua"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="7dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#245C36"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Semua"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/filterTenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="7dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#F0F3EF"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Tenda"
+                        android:textColor="#69756D"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/filterCarrier"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="7dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#F0F3EF"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Carrier"
+                        android:textColor="#69756D"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/filterSleeping"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="7dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#F0F3EF"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Sleeping Bag"
+                        android:textColor="#69756D"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/filterLainnya"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_category"
+                        android:backgroundTint="#F0F3EF"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Lainnya"
+                        android:textColor="#69756D"
+                        android:textSize="12sp"/>
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+            <!-- JUDUL DAFTAR PRODUK -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvJudulKatalog"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Semua Alat"
+                    android:textColor="#202C24"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvJumlahProduk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="7 produk"
+                    android:textColor="#69756D"
+                    android:textSize="12sp"/>
+
+            </LinearLayout>
+
+            <!-- DAFTAR PRODUK -->
+            <LinearLayout
+                android:id="@+id/containerProduk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- BARIS PRODUK 1 -->
+                <LinearLayout
+                    android:id="@+id/rowProduk1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+
+                    <!-- TENDA -->
+                    <LinearLayout
+                        android:id="@+id/katalogTenda"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/tenda_dome"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Tenda Dome 4 Orang"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Kapasitas 4 orang"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp45.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 8 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- CARRIER -->
+                    <LinearLayout
+                        android:id="@+id/katalogCarrier"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/carrier_60l"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Carrier 60L"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Ringan &amp; tahan air"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp35.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 12 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- BARIS PRODUK 2 -->
+                <LinearLayout
+                    android:id="@+id/rowProduk2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <!-- SLEEPING BAG -->
+                    <LinearLayout
+                        android:id="@+id/katalogSleeping"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/sleeping_bag"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Sleeping Bag"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Hangat &amp; nyaman"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp25.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 7 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- MATRAS CAMPING -->
+                    <LinearLayout
+                        android:id="@+id/katalogMatras"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/matras_camping"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Matras Camping"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Praktis &amp; ringan"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp15.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 10 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- BARIS PRODUK 3 -->
+                <LinearLayout
+                    android:id="@+id/rowProduk3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <!-- KOMPOR PORTABLE -->
+                    <LinearLayout
+                        android:id="@+id/katalogKompor"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/kompor_portable"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Kompor Portable"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Ringkas &amp; praktis"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp20.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 6 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- LAMPU CAMPING -->
+                    <LinearLayout
+                        android:id="@+id/katalogLampu"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/lampu_camping"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Lampu Camping"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Lampu LED portable"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp10.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 8 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- BARIS PRODUK 4 -->
+                <LinearLayout
+                    android:id="@+id/rowProduk4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- KURSI LIPAT CAMPING -->
+                    <LinearLayout
+                        android:id="@+id/katalogKursi"
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_product"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:src="@drawable/kursi_camping"
+                            android:scaleType="fitCenter"
+                            android:background="#F3F3F0"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Kursi Lipat Camping"
+                                android:textColor="#202C24"
+                                android:textStyle="bold"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Nyaman &amp; praktis"
+                                android:textColor="#69756D"
+                                android:textSize="11sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:text="Rp15.000 / hari"
+                                android:textColor="#245C36"
+                                android:textStyle="bold"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="✓ Stok: 10 unit"
+                                android:textColor="#478451"
+                                android:textSize="11sp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- RUANG KOSONG KOLOM KANAN -->
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="235dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- GARIS PEMBATAS -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1E6E1"/>
+
+    <!-- BOTTOM NAVIGATION -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:background="#FFFFFF">
+
+        <!-- BERANDA -->
+        <TextView
+            android:id="@+id/navBeranda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="#69756D"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Beranda"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+        <!-- KATALOG AKTIF -->
+        <LinearLayout
+            android:id="@+id/navKatalog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_category"
+                android:src="@drawable/ic_katalog"
+                app:tint="#245C36"
+                android:padding="4dp"
+                android:scaleType="fitCenter"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Katalog"
+                android:textColor="#245C36"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <!-- SEWA SAYA -->
+        <TextView
+            android:id="@+id/navSewa"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_sewa"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Sewa Saya"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+        <!-- PROFIL -->
+        <TextView
+            android:id="@+id/navProfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_profil"
+            android:drawablePadding="5dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp"
+            android:text="Profil"
+            android:textColor="#69756D"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

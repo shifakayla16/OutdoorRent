@@ -1,0 +1,288 @@
+<?php
+
+header("Content-Type: application/json; charset=UTF-8");
+
+require_once __DIR__ . "/../koneksi.php";
+require_once __DIR__ . "/../session.php";
+
+// FUNGSI RESPONS JSON
+function respons($kode, $status, $message, $data = null) {
+    http_response_code($kode);
+
+    echo json_encode([
+        "status" => $status,
+        "message" => $message,
+        "data" => $data
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
+// HANYA MENERIMA POST
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    respons(405, false, "Gunakan metode POST");
+}
+
+// VERIFIKASI SESSION TOKEN ADMIN
+$token = $_POST["token"] ?? "";
+
+try {
+    $admin = validasiSessionToken($conn, $token);
+} catch (Throwable $e) {
+    error_log("Gagal memvalidasi sesi admin");
+    respons(500, false, "Gagal memvalidasi sesi");
+}
+
+if (!$admin) {
+    respons(401, false, "Sesi tidak valid atau sudah berakhir. Silakan login kembali.");
+}
+
+if ($admin["role"] !== "admin") {
+    respons(403, false, "Akses khusus admin");
+}
+
+// MENGAMBIL DATA ALAT
+$nama = trim($_POST["nama_alat"] ?? "");
+$id_kategori = trim($_POST["id_kategori"] ?? "");
+$deskripsi = trim($_POST["deskripsi"] ?? "");
+$kondisi = trim($_POST["kondisi"] ?? "");
+
+$kapasitas = filter_var(
+    $_POST["kapasitas"] ?? "",
+    FILTER_VALIDATE_INT
+);
+
+$harga = filter_var(
+    $_POST["harga_perhari"] ?? "",
+    FILTER_VALIDATE_INT
+);
+
+$stok = filter_var(
+    $_POST["stok"] ?? "",
+    FILTER_VALIDATE_INT
+);
+
+// VALIDASI DATA
+if ($nama === "" || mb_strlen($nama) > 100) {
+    respons(400, false, "Nama alat tidak valid");
+}
+
+if ($id_kategori === "") {
+    respons(400, false, "Kategori wajib dipilih");
+}
+
+if ($deskripsi === "" || strlen($deskripsi) > 65535) {
+    respons(400, false, "Deskripsi tidak valid");
+}
+
+if ($kapasitas === false ||
+    $kapasitas < 1 ||
+    $kapasitas > 2147483647) {
+    respons(400, false, "Kapasitas tidak valid");
+}
+
+if ($harga === false ||
+    $harga < 1 ||
+    $harga > 2147483647) {
+    respons(400, false, "Harga tidak valid");
+}
+
+if ($stok === false ||
+    $stok < 0 ||
+    $stok > 2147483647) {
+    respons(400, false, "Stok tidak valid");
+}
+
+if (!in_array($kondisi, [
+    "Baik",
+    "Cukup Baik",
+    "Perlu Perbaikan"
+], true)) {
+    respons(400, false, "Kondisi alat tidak valid");
+}
+
+// MEMERIKSA KATEGORI
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT id_kategori FROM kategori
+     WHERE id_kategori = ?
+     LIMIT 1"
+);
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "s",
+    $id_kategori
+);
+
+mysqli_stmt_execute($stmt);
+
+$kategori = mysqli_fetch_assoc(
+    mysqli_stmt_get_result($stmt)
+);
+
+mysqli_stmt_close($stmt);
+
+if (!$kategori) {
+    respons(400, false, "Kategori tidak ditemukan");
+}
+
+// VALIDASI UPLOAD FOTO
+if (!isset($_FILES["foto"])) {
+    respons(400, false, "Foto alat wajib diunggah");
+}
+
+$foto = $_FILES["foto"];
+
+if ($foto["error"] !== UPLOAD_ERR_OK) {
+    respons(400, false, "Upload foto gagal");
+}
+
+if (!is_uploaded_file($foto["tmp_name"])) {
+    respons(400, false, "File upload tidak valid");
+}
+
+// MAKSIMAL 5 MB
+if ($foto["size"] <= 0 ||
+    $foto["size"] > 5 * 1024 * 1024) {
+    respons(400, false, "Ukuran foto maksimal 5 MB");
+}
+
+// MEMERIKSA FORMAT FILE ASLI
+$finfo = finfo_open(FILEINFO_MIME_TYPE);
+
+$mime = finfo_file(
+    $finfo,
+    $foto["tmp_name"]
+);
+
+finfo_close($finfo);
+
+$format = [
+    "image/jpeg" => "jpg",
+    "image/png" => "png"
+];
+
+if (!isset($format[$mime])) {
+    respons(400, false, "Foto harus JPG atau PNG");
+}
+
+// MEMASTIKAN FILE MERUPAKAN GAMBAR
+$infoGambar = @getimagesize($foto["tmp_name"]);
+
+if (!$infoGambar ||
+    $infoGambar["mime"] !== $mime ||
+    $infoGambar[0] > 6000 ||
+    $infoGambar[1] > 6000 ||
+    $infoGambar[0] * $infoGambar[1] > 12000000) {
+    respons(400, false, "File atau resolusi gambar tidak valid");
+}
+
+// MENENTUKAN FOLDER UPLOAD
+$folder = __DIR__ . "/../uploads/alat/";
+
+if (!is_dir($folder)) {
+    respons(500, false, "Folder upload belum tersedia");
+}
+
+// MEMBUAT ID DAN NAMA FILE UNIK
+$id_alat = bin2hex(random_bytes(16));
+
+$nama_file = $id_alat . "." . $format[$mime];
+
+$lokasi_file = $folder . $nama_file;
+
+$gambar_url = "uploads/alat/" . $nama_file;
+
+// MEMPROSES ULANG GAMBAR DENGAN GD
+$gambar = $mime === "image/jpeg"
+    ? @imagecreatefromjpeg($foto["tmp_name"])
+    : @imagecreatefrompng($foto["tmp_name"]);
+
+if (!$gambar) {
+    respons(400, false, "Foto tidak dapat diproses");
+}
+
+if ($mime === "image/png") {
+    imagealphablending($gambar, false);
+    imagesavealpha($gambar, true);
+}
+
+// MENYIMPAN GAMBAR HASIL VALIDASI
+$berhasil = $mime === "image/jpeg"
+    ? imagejpeg($gambar, $lokasi_file, 90)
+    : imagepng($gambar, $lokasi_file, 6);
+
+imagedestroy($gambar);
+
+if (!$berhasil) {
+    if (is_file($lokasi_file)) {
+        unlink($lokasi_file);
+    }
+
+    respons(500, false, "Gagal menyimpan foto");
+}
+
+// MENYIMPAN DATA ALAT KE MYSQL
+try {
+
+    $sql = "INSERT INTO alat (
+                id_alat,
+                id_kategori,
+                nama_alat,
+                deskripsi,
+                kapasitas,
+                harga_perhari,
+                kondisi,
+                stok,
+                gambar_url
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
+        throw new Exception("Prepare gagal");
+    }
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ssssidsis",
+        $id_alat,
+        $id_kategori,
+        $nama,
+        $deskripsi,
+        $kapasitas,
+        $harga,
+        $kondisi,
+        $stok,
+        $gambar_url
+    );
+
+    if (!mysqli_stmt_execute($stmt)) {
+        throw new Exception("Insert gagal");
+    }
+
+    mysqli_stmt_close($stmt);
+
+} catch (Throwable $e) {
+
+    // HAPUS FOTO JIKA DATABASE GAGAL
+    if (is_file($lokasi_file)) {
+        unlink($lokasi_file);
+    }
+
+    respons(500, false, "Gagal menyimpan data alat");
+}
+
+mysqli_close($conn);
+
+// RESPONS BERHASIL
+respons(
+    201,
+    true,
+    "Alat berhasil ditambahkan",
+    [
+        "id_alat" => $id_alat,
+        "gambar_url" => $gambar_url
+    ]
+);

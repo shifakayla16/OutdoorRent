@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tambahAlatRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/btnKembaliTambahAlat"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="#203D2B"
+            android:textSize="27sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvJudulTambahAlat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Tambah Alat"
+            android:textColor="#202C24"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- FORM TAMBAH ALAT -->
+    <ScrollView
+        android:id="@+id/scrollTambahAlat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="24dp">
+
+            <!-- UPLOAD FOTO ALAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="9dp"
+                android:text="Upload Foto Alat"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:id="@+id/btnUploadFotoAlat"
+                android:layout_width="match_parent"
+                android:layout_height="135dp"
+                android:background="@drawable/bg_product"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <!-- FOTO SEBELUM DIUPLOAD -->
+                <ImageView
+                    android:id="@+id/imgPreviewAlat"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_category"
+                    android:src="@android:drawable/ic_menu_camera"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Upload foto alat"/>
+
+                <TextView
+                    android:id="@+id/tvUploadFotoAlat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:gravity="center"
+                    android:text="Ketuk untuk unggah foto"
+                    android:textColor="#245C36"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvInfoFotoAlat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:text="JPG atau PNG · Maks. 5 MB"
+                    android:textColor="#69756D"
+                    android:textSize="11sp"/>
+
+            </LinearLayout>
+
+            <!-- NAMA ALAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Nama Alat"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/etNamaAlatAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:hint="Masukkan nama alat"
+                android:textColor="#202C24"
+                android:textColorHint="#819184"
+                android:textSize="14sp"
+                android:inputType="textCapSentences"
+                android:maxLength="100"
+                android:singleLine="true"/>
+
+            <!-- KATEGORI ALAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Kategori"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <Spinner
+                android:id="@+id/spKategoriAlat"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:spinnerMode="dropdown"
+                android:prompt="@null"/>
+
+            <!-- DESKRIPSI ALAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Deskripsi Alat"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/etDeskripsiAlat"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:background="@drawable/bg_input"
+                android:gravity="top|start"
+                android:padding="15dp"
+                android:hint="Tuliskan deskripsi singkat alat"
+                android:textColor="#202C24"
+                android:textColorHint="#819184"
+                android:textSize="14sp"
+                android:inputType="textMultiLine|textCapSentences"/>
+
+            <!-- KAPASITAS -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Kapasitas"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/etKapasitasAlat"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:hint="Contoh: 4 atau 60"
+                android:textColor="#202C24"
+                android:textColorHint="#819184"
+                android:textSize="14sp"
+                android:inputType="number"
+                android:maxLength="9"
+                android:singleLine="true"/>
+
+            <!-- HARGA PER HARI -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Harga per Hari"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rp"
+                    android:textColor="#245C36"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/etHargaAlat"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="@null"
+                    android:hint="Contoh: 45000"
+                    android:textColor="#202C24"
+                    android:textColorHint="#819184"
+                    android:textSize="14sp"
+                    android:inputType="number"
+                    android:maxLength="10"
+                    android:singleLine="true"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="/ hari"
+                    android:textColor="#69756D"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+            <!-- KONDISI ALAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Kondisi Alat"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <Spinner
+                android:id="@+id/spKondisiAlat"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:spinnerMode="dropdown"/>
+
+            <!-- JUMLAH STOK -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="Jumlah Stok"
+                android:textColor="#202C24"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp">
+
+                <EditText
+                    android:id="@+id/etStokAlat"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Masukkan jumlah stok"
+                    android:textColor="#202C24"
+                    android:textColorHint="#819184"
+                    android:textSize="14sp"
+                    android:inputType="number"
+                    android:maxLength="9"
+                    android:singleLine="true"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="unit"
+                    android:textColor="#69756D"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- PEMBATAS FOOTER -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1E6E1"/>
+
+    <!-- TOMBOL SIMPAN DAN BATAL -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="18dp">
+
+        <!-- SIMPAN ALAT -->
+        <TextView
+            android:id="@+id/btnSimpanAlat"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_category"
+            android:backgroundTint="#245C36"
+            android:gravity="center"
+            android:text="SIMPAN ALAT"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- BATAL -->
+        <TextView
+            android:id="@+id/btnBatalTambahAlat"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_product"
+            android:gravity="center"
+            android:text="BATAL"
+            android:textColor="#245C36"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- LOADING SIMPAN -->
+        <ProgressBar
+            android:id="@+id/progressSimpanAlat"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:indeterminateTint="#245C36"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</LinearLayout>

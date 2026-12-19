@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pembayaranRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:id="@+id/btnKembaliPembayaran"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_category"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="#245C36"
+            android:textSize="27sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Pembayaran"
+            android:textColor="#202C24"
+            android:textSize="23sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- GARIS PEMBATAS -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1E6E1"/>
+
+    <!-- KONTEN PEMBAYARAN -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- JUDUL RINGKASAN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ringkasan sewa"
+                android:textColor="#202C24"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <!-- CARD RINGKASAN SEWA -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_product"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- FOTO PRODUK -->
+                    <ImageView
+                        android:id="@+id/imgAlatBayar"
+                        android:layout_width="85dp"
+                        android:layout_height="85dp"
+                        android:background="@drawable/bg_category"
+                        android:src="@drawable/tenda_dome"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Foto alat yang disewa"/>
+
+                    <!-- INFORMASI PRODUK -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvNamaAlatBayar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Tenda Dome 4 Orang"
+                            android:textColor="#202C24"
+                            android:textSize="16sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/tvJumlahAlatBayar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="1 unit"
+                            android:textColor="#69756D"
+                            android:textSize="14sp"/>
+
+                        <TextView
+                            android:id="@+id/tvDurasiBayar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="2 hari"
+                            android:textColor="#245C36"
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- GARIS PEMBATAS -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#E1E6E1"/>
+
+                <!-- TANGGAL PENYEWAAN -->
+                <TextView
+                    android:id="@+id/tvTanggalBayar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_kalender"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="Tanggal penyewaan"
+                    android:textColor="#202C24"
+                    android:textSize="14sp"/>
+
+            </LinearLayout>
+
+            <!-- JUDUL METODE PEMBAYARAN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Metode pembayaran"
+                android:textColor="#202C24"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Pilih cara pembayaran tunai Anda."
+                android:textColor="#69756D"
+                android:textSize="14sp"/>
+
+            <!-- PILIHAN COD -->
+            <LinearLayout
+                android:id="@+id/cardCOD"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="90dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_metode_aktif"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- IKON COD -->
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_product"
+                    android:src="@drawable/ic_cod"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Cash on Delivery"/>
+
+                <!-- KETERANGAN COD -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="COD (Cash on Delivery)"
+                        android:textColor="#202C24"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Bayar tunai saat alat diantarkan."
+                        android:textColor="#69756D"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp"/>
+
+                </LinearLayout>
+
+                <RadioButton
+                    android:id="@+id/rbCOD"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:buttonTint="#245C36"
+                    android:checked="true"
+                    android:clickable="false"
+                    android:focusable="false"/>
+
+            </LinearLayout>
+
+            <!-- PILIHAN BAYAR DI TEMPAT -->
+            <LinearLayout
+                android:id="@+id/cardBayarTempat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="100dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_product"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- IKON TOKO -->
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_category"
+                    android:src="@drawable/ic_toko"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Bayar di tempat"/>
+
+                <!-- KETERANGAN BAYAR DI TEMPAT -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Bayar di Tempat"
+                        android:textColor="#202C24"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="Bayar tunai saat mengambil alat di lokasi penyewaan."
+                        android:textColor="#69756D"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp"/>
+
+                </LinearLayout>
+
+                <RadioButton
+                    android:id="@+id/rbBayarTempat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:buttonTint="#245C36"
+                    android:checked="false"
+                    android:clickable="false"
+                    android:focusable="false"/>
+
+            </LinearLayout>
+
+            <!-- STATUS PEMBAYARAN -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_category"
+                android:backgroundTint="#F4F6F2"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Status pembayaran"
+                    android:textColor="#69756D"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/tvStatusPembayaran"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_category"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center"
+                    android:text="Menunggu Pembayaran"
+                    android:textColor="#245C36"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Menjadi lunas setelah admin mengonfirmasi pembayaran."
+                    android:textColor="#69756D"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- GARIS PEMBATAS BAWAH -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1E6E1"/>
+
+    <!-- TOTAL DAN KONFIRMASI -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="18dp">
+
+        <!-- TOTAL PEMBAYARAN -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total pembayaran"
+                android:textColor="#69756D"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/tvTotalPembayaran"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rp90.000"
+                android:textColor="#245C36"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- TOMBOL KONFIRMASI -->
+        <TextView
+            android:id="@+id/btnKonfirmasiPembayaran"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_category"
+            android:backgroundTint="#245C36"
+            android:gravity="center"
+            android:text="KONFIRMASI METODE PEMBAYARAN"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </LinearLayout>
+
+</LinearLayout>

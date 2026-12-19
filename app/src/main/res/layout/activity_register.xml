@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- LOGO -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="110dp"
+        android:layout_height="90dp"
+        android:src="@drawable/logo_outdoorrent"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo OutdoorRent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="85dp"/>
+
+    <!-- JUDUL -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Buat Akun Baru"
+        android:textColor="#285E38"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp"/>
+
+    <!-- SUBJUDUL -->
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Daftar untuk mulai menyewa alat outdoor"
+        android:textColor="#69756D"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="5dp"/>
+
+    <!-- NAMA LENGKAP -->
+    <EditText
+        android:id="@+id/etNama"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Masukkan nama lengkap"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.86"
+        android:layout_marginTop="35dp"/>
+
+    <!-- EMAIL -->
+    <EditText
+        android:id="@+id/etEmailRegister"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Masukkan email aktif"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        android:inputType="textEmailAddress"
+        app:layout_constraintTop_toBottomOf="@id/etNama"
+        app:layout_constraintStart_toStartOf="@id/etNama"
+        app:layout_constraintEnd_toEndOf="@id/etNama"
+        android:layout_marginTop="12dp"/>
+
+    <!-- NOMOR HP -->
+    <EditText
+        android:id="@+id/etNoHp"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Masukkan no hp"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        android:inputType="phone"
+        app:layout_constraintTop_toBottomOf="@id/etEmailRegister"
+        app:layout_constraintStart_toStartOf="@id/etNama"
+        app:layout_constraintEnd_toEndOf="@id/etNama"
+        android:layout_marginTop="12dp"/>
+
+    <!-- PASSWORD -->
+    <EditText
+        android:id="@+id/etPasswordRegister"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:hint="Buat kata sandi"
+        android:textSize="15sp"
+        android:textColor="#222222"
+        android:textColorHint="#9CA3AF"
+        android:paddingStart="18dp"
+        android:paddingEnd="50dp"
+        android:background="@drawable/bg_input"
+        android:singleLine="true"
+        android:inputType="textPassword"
+        app:layout_constraintTop_toBottomOf="@id/etNoHp"
+        app:layout_constraintStart_toStartOf="@id/etNama"
+        app:layout_constraintEnd_toEndOf="@id/etNama"
+        android:layout_marginTop="12dp"/>
+
+    <!-- IKON MATA -->
+    <TextView
+        android:id="@+id/btnToggleRegisterPassword"
+        android:layout_width="48dp"
+        android:layout_height="58dp"
+        android:text="◉"
+        android:textSize="20sp"
+        android:textColor="#69756D"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Tampilkan kata sandi"
+        app:layout_constraintTop_toTopOf="@id/etPasswordRegister"
+        app:layout_constraintEnd_toEndOf="@id/etPasswordRegister"/>
+
+    <!-- TOMBOL DAFTAR -->
+    <Button
+        android:id="@+id/btnRegister"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="DAFTAR"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#245C36"
+        app:layout_constraintBottom_toTopOf="@id/tvGoLogin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.86"
+        android:layout_marginBottom="25dp"/>
+
+    <!-- KEMBALI KE LOGIN -->
+    <TextView
+        android:id="@+id/tvGoLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sudah punya akun ? MASUK"
+        android:textColor="#222222"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="55dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

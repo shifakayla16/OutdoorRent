@@ -220,11 +220,11 @@ Database MySQL terdiri dari tujuh tabel:
 
 
 
-\- Nama: ISI NAMA LENGKAP
+\- Nama: SHIFA KAYLA ROMANTI
 
-\- NPM: ISI NPM
+\- NPM: 2459201077
 
-\- Kelas: ISI KELAS
+\- Kelas: 5B
 
 \- Semester: 5
 
